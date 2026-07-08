@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Dashboard – QueryRaiser</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dash-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="s-logo">
+        <div class="s-logo-icon">Q</div>
+        <div class="s-logo-text">Query<span>Raiser</span></div>
+      </div>
+    </div>
+
+    <div class="s-user">
+      <div class="s-user-role">Employee</div>
+      <div class="s-user-name"  id="sidebarName">—</div>
+      <div class="s-user-email" id="sidebarEmail">—</div>
+    </div>
+
+    <nav class="s-nav">
+      <div class="s-nav-item active" onclick="showSection('dashboard', this)">
+        <span class="s-nav-icon">🏠</span> Dashboard
+      </div>
+      <div class="s-nav-item" onclick="showSection('raise', this)">
+        <span class="s-nav-icon">➕</span> Raise Query
+      </div>
+      <div class="s-nav-item" onclick="showSection('queries', this)">
+        <span class="s-nav-icon">📋</span> My Queries
+      </div>
+    </nav>
+
+    <div class="s-footer">
+      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="dash-main">
+
+    <!-- DASHBOARD SECTION -->
+    <div class="section active" id="sec-dashboard">
+      <div class="topbar">
+        <div>
+          <h1 id="welcomeMsg">Welcome!</h1>
+          <p>Here's a summary of your queries.</p>
+        </div>
+        <div class="topbar-date" id="todayDate"></div>
+      </div>
+
+      <div class="stats-row col3">
+        <div class="stat-box">
+          <div class="stat-ico blue">📤</div>
+          <div>
+            <div class="stat-lbl">Total Raised</div>
+            <div class="stat-val" id="statTotal">0</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico orange">⏳</div>
+          <div>
+            <div class="stat-lbl">Pending</div>
+            <div class="stat-val" id="statPending">0</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico green">✅</div>
+          <div>
+            <div class="stat-lbl">Resolved</div>
+            <div class="stat-val" id="statResolved">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Recent Queries</h2></div>
+        <div id="recentTable"></div>
+      </div>
+    </div>
+
+    <!-- RAISE QUERY SECTION -->
+    <div class="section" id="sec-raise">
+      <div class="topbar">
+        <div>
+          <h1>Raise a Query</h1>
+          <p>Submit a new query to HR, Manager, or Technical team.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>📝 New Query</h2></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="f-field">
+              <label for="querySubject">Subject</label>
+              <input type="text" id="querySubject" placeholder="Short subject of your query">
+            </div>
+            <div class="f-field">
+              <label for="queryDept">Department</label>
+              <select id="queryDept">
+                <option value="">Select department</option>
+                <option value="HR">HR</option>
+                <option value="Manager">Manager</option>
+                <option value="Technical">Technical</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="f-field">
+            <label for="queryDesc">Description</label>
+            <textarea id="queryDesc" placeholder="Describe your query in detail..."></textarea>
+          </div>
+
+          <div class="f-field" style="max-width:220px">
+            <label for="queryPriority">Priority</label>
+            <select id="queryPriority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <button class="btn btn-blue" onclick="raiseQuery()">Submit Query →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY QUERIES SECTION -->
+    <div class="section" id="sec-queries">
+      <div class="topbar">
+        <div>
+          <h1>My Queries</h1>
+          <p>View and track all your submitted queries.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Query History</h2>
+          <div class="filters">
+            <select class="f-select" id="filterStatus" onchange="viewQueries()">
+              <option value="">All Status</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+            </select>
+            <select class="f-select" id="filterDept" onchange="viewQueries()">
+              <option value="">All Dept.</option>
+              <option value="HR">HR</option>
+              <option value="Manager">Manager</option>
+              <option value="Technical">Technical</option>
+            </select>
+          </div>
+        </div>
+        <div id="queriesTable"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/employee.js"></script>
+</body>
+</html>

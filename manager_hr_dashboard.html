@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager / HR Dashboard – QueryRaiser</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="dash-layout">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="s-logo">
+        <div class="s-logo-icon">Q</div>
+        <div class="s-logo-text">Query<span>Raiser</span></div>
+      </div>
+    </div>
+
+    <div class="s-user">
+      <div class="s-user-role" id="roleLabel">Manager</div>
+      <div class="s-user-name"  id="sidebarName">—</div>
+      <div class="s-user-email" id="sidebarEmail">—</div>
+    </div>
+
+    <nav class="s-nav">
+      <div class="s-nav-item active" onclick="showSection('dashboard', this)">
+        <span class="s-nav-icon">🏠</span> Dashboard
+      </div>
+      <div class="s-nav-item" onclick="showSection('queries', this)">
+        <span class="s-nav-icon">📋</span> All Queries
+        <span class="s-count" id="openCount">0</span>
+      </div>
+      <div class="s-nav-item" onclick="showSection('employees', this)">
+        <span class="s-nav-icon">👥</span> Employees
+      </div>
+    </nav>
+
+    <div class="s-footer">
+      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="dash-main">
+
+    <!-- DASHBOARD SECTION -->
+    <div class="section active" id="sec-dashboard">
+      <div class="topbar">
+        <div>
+          <h1 id="welcomeMsg">Dashboard</h1>
+          <p>Manage and respond to employee queries.</p>
+        </div>
+        <div class="topbar-date" id="todayDate"></div>
+      </div>
+
+      <div class="stats-row col4">
+        <div class="stat-box">
+          <div class="stat-ico blue">📋</div>
+          <div>
+            <div class="stat-lbl">Total</div>
+            <div class="stat-val" id="statTotal">0</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico yellow">📬</div>
+          <div>
+            <div class="stat-lbl">Open</div>
+            <div class="stat-val" id="statOpen">0</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico orange">⚙️</div>
+          <div>
+            <div class="stat-lbl">In Progress</div>
+            <div class="stat-val" id="statInProgress">0</div>
+          </div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-ico green">✅</div>
+          <div>
+            <div class="stat-lbl">Resolved</div>
+            <div class="stat-val" id="statResolved">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Open Queries</h2></div>
+        <div id="dashTable"></div>
+      </div>
+    </div>
+
+    <!-- ALL QUERIES SECTION -->
+    <div class="section" id="sec-queries">
+      <div class="topbar">
+        <div>
+          <h1>All Queries</h1>
+          <p>View, filter, and update employee queries.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Query List</h2>
+          <div class="filters">
+            <input  class="f-input"  type="text"   id="searchQ"      placeholder="🔍 Search..." oninput="viewAllQueries()">
+            <select class="f-select" id="filterStatus"   onchange="viewAllQueries()">
+              <option value="">All Status</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Closed">Closed</option>
+            </select>
+            <select class="f-select" id="filterDept" onchange="viewAllQueries()">
+              <option value="">All Dept.</option>
+              <option value="HR">HR</option>
+              <option value="Manager">Manager</option>
+              <option value="Technical">Technical</option>
+            </select>
+            <select class="f-select" id="filterPri" onchange="viewAllQueries()">
+              <option value="">All Priority</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div id="allQueriesTable"></div>
+      </div>
+    </div>
+
+    <!-- EMPLOYEES SECTION -->
+    <div class="section" id="sec-employees">
+      <div class="topbar">
+        <div>
+          <h1>Employees</h1>
+          <p>All registered users in the system.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Employee List</h2></div>
+        <div id="empTable"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Update Modal ── -->
+<div class="modal-bg" id="updateModal">
+  <div class="modal-box">
+    <h3>✏️ Update Query</h3>
+
+    <div class="modal-info" id="queryDetail"></div>
+
+    <div class="f-field">
+      <label for="modalStatus">Update Status</label>
+      <select id="modalStatus">
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Closed">Closed</option>
+      </select>
+    </div>
+
+    <div class="f-field">
+      <label for="modalRemarks">Remarks / Response</label>
+      <textarea id="modalRemarks" placeholder="Write your response to this query..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel-sm" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-blue"  onclick="saveUpdate()">Save Update</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/manager_hr.js"></script>
+</body>
+</html>
